@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Port Scanner</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>🔍 Port Scanner</h1>
+
+        <div class="scan-box">
+
+            <label>Target IP / Domain</label>
+            <input
+                type="text"
+                id="target"
+                placeholder="example.com"
+            >
+
+            <label>Port Range</label>
+            <input
+                type="text"
+                id="range"
+                placeholder="1-1024"
+            >
+
+            <button id="scanBtn">
+                Start Scan
+            </button>
+
+        </div>
+
+        <div class="results">
+
+            <h2>Scan Results</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Port</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="resultsBody">
+
+                    <tr>
+                        <td colspan="2">
+                            No scan performed
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+<script src="/static/script.js"></script>
+</body>
+</html>
