@@ -7,12 +7,14 @@
 
     <link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
 
     <div class="container">
 
         <h1>🔍 Port Scanner</h1>
 
+        <!-- Scan Input Section -->
         <div class="scan-box">
 
             <label>Target IP / Domain</label>
@@ -35,6 +37,32 @@
 
         </div>
 
+        <!-- Statistics Dashboard -->
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>🎯 Target</h3>
+                <p id="statTarget">-</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>📡 Ports Scanned</h3>
+                <p id="statPorts">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>🟢 Open Ports</h3>
+                <p id="statOpen">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>⏱ Time Taken</h3>
+                <p id="statTime">0 sec</p>
+            </div>
+
+        </div>
+
+        <!-- Scan Results -->
         <div class="results">
 
             <h2>Scan Results</h2>
@@ -44,18 +72,17 @@
                 <thead>
                     <tr>
                         <th>Port</th>
+                        <th>Service</th>
                         <th>Status</th>
                     </tr>
                 </thead>
 
                 <tbody id="resultsBody">
-
                     <tr>
                         <td colspan="2">
                             No scan performed
                         </td>
                     </tr>
-
                 </tbody>
 
             </table>
@@ -63,6 +90,8 @@
         </div>
 
     </div>
-<script src="/static/script.js"></script>
+
+    <script src="/static/script.js"></script>
+
 </body>
 </html>

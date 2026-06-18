@@ -1,81 +1,96 @@
 # 🔍 Port Scanner Web Application
 
-A simple web-based Port Scanner built using **Python, Flask, HTML, CSS, and JavaScript**. The application allows users to scan a target host (IP address or domain name) across a specified range of ports and identify open ports in real time through a user-friendly web interface.
+A web-based **Port Scanner** built using **Python, Flask, HTML, CSS, and JavaScript**. The application allows users to scan a target IP address or domain across a custom range of ports and displays the results through an interactive cybersecurity-themed dashboard.
 
 ---
 
-## 📌 Features
+# 📖 Overview
 
-* Web-based interface for port scanning
-* Scan IP addresses and domain names
-* Custom port range selection
-* Real-time communication between frontend and backend
-* Displays open ports in a results table
-* Error handling for invalid targets and scan failures
-* Built using Python socket programming
+This project demonstrates the fundamentals of **network reconnaissance**, **socket programming**, and **client-server communication** by integrating a Flask backend with a responsive web interface.
+
+Users can enter a target host and a port range, initiate a scan, and receive real-time results along with useful scan statistics.
 
 ---
 
-## 🛠️ Tech Stack
+# ✨ Features
 
-### Frontend
+* 🔍 Scan IP addresses and domain names
+* 🌐 Web-based interface built with Flask
+* 🎯 Custom port range scanning
+* 📊 Live Scan Statistics Dashboard
+
+  * Target Host
+  * Ports Scanned
+  * Open Ports Found
+  * Total Scan Duration
+* ⏳ Loading indicator during scanning
+* 🚫 Scan button disabled while scanning to prevent duplicate requests
+* 📋 Dynamic results table
+* ⚠️ Error handling for invalid hosts and scan failures
+* 💻 Responsive dashboard design
+
+---
+
+# 🛠️ Tech Stack
+
+## Frontend
 
 * HTML5
 * CSS3
 * JavaScript (Fetch API)
 
-### Backend
+## Backend
 
 * Python
 * Flask
 
-### Networking
+## Networking
 
 * Python Socket Library
 
 ---
 
-## 📂 Project Structure
+# 📂 Project Structure
 
 ```text
 port-scanner-web/
 │
-├── app.py
+├── app.py                 # Flask backend and socket scanner
 │
 ├── templates/
-│   └── index.html
+│   └── index.html         # Main webpage
 │
 ├── static/
-│   ├── style.css
-│   └── script.js
+│   ├── style.css          # Dashboard styling
+│   └── script.js          # Frontend logic
 │
 └── README.md
 ```
 
 ---
 
-## ⚙️ Installation
+# ⚙️ Installation
 
-### 1. Clone the Repository
+### Clone the repository
 
 ```bash
 git clone <repository-url>
 cd port-scanner-web
 ```
 
-### 2. Install Dependencies
+### Install Flask
 
 ```bash
 pip install flask
 ```
 
-### 3. Run the Application
+### Run the application
 
 ```bash
 python app.py
 ```
 
-### 4. Open in Browser
+### Open in your browser
 
 ```text
 http://127.0.0.1:5000
@@ -83,140 +98,134 @@ http://127.0.0.1:5000
 
 ---
 
-## 🚀 Usage
+# 🚀 Usage
 
-1. Enter a target IP address or domain name.
-2. Specify the port range to scan.
+1. Enter a target IP address or domain.
+2. Specify the desired port range.
 3. Click **Start Scan**.
-4. View the open ports displayed in the results table.
+4. Wait for the scan to complete.
+5. View:
 
-### Example
-
-```text
-Target: google.com
-Port Range: 1-100
-```
-
----
-
-## 🔧 How It Works
-
-1. User enters a target and port range.
-2. JavaScript sends the data to the Flask backend using the Fetch API.
-3. Flask processes the request and invokes the port scanning function.
-4. Python sockets attempt TCP connections on each port.
-5. Open ports are identified and returned as JSON.
-6. Results are displayed dynamically on the webpage.
+   * Open ports
+   * Scan duration
+   * Number of ports scanned
+   * Total open ports
 
 ---
 
-## 📖 Learning Objectives
+# 🖥️ Current Dashboard
 
-This project demonstrates:
+The application currently includes:
 
-* Client-server communication
-* REST-style API interaction
-* Flask web development
-* Socket programming
-* Frontend-backend integration
-* Cybersecurity fundamentals
-* Network reconnaissance concepts
+* Modern dashboard layout
+* Loading animation during scans
+* Scan statistics cards
+* Dynamic results table
+* Responsive design
 
 ---
 
-## ⚠️ Disclaimer
+# ⚙️ How It Works
 
-This project is intended for educational and learning purposes only.
+1. The user enters a target host and port range.
+2. JavaScript sends the request to the Flask backend using the Fetch API.
+3. Flask receives the request and invokes the Python socket scanner.
+4. Each port within the specified range is checked for TCP connectivity.
+5. Open ports are collected.
+6. Flask returns the results as JSON.
+7. JavaScript updates:
 
-Only scan systems, networks, and hosts that you own or have explicit authorization to test. Unauthorized port scanning may violate organizational policies or local laws.
+   * Statistics Dashboard
+   * Scan Results Table
+   * Loading State
+
+---
+
+# 📚 Concepts Demonstrated
+
+* Socket Programming
+* TCP Port Scanning
+* Flask Web Framework
+* REST-style API Communication
+* DOM Manipulation
+* Fetch API
+* JSON Data Exchange
+* Client-Server Architecture
+* Responsive Web Design
 
 ---
 
 # 🔮 Future Enhancements
 
-The following features are planned for future versions:
+The following features are planned for future releases:
 
-### 1. Multithreaded Port Scanning
+## 🚀 Networking
 
-* Scan multiple ports simultaneously
-* Significantly improve scan speed and performance
-
-### 2. Service Detection
-
-Display common services associated with open ports.
-
-Example:
-
-| Port | Service | Status |
-| ---- | ------- | ------ |
-| 80   | HTTP    | Open   |
-| 443  | HTTPS   | Open   |
-| 22   | SSH     | Open   |
-
----
-
-### 3. Progress Indicator
-
-* Real-time scan progress bar
-* Visual feedback during long scans
-
----
-
-### 4. Loading Animation
-
-* Scanning status indicator
-* Improved user experience
-
----
-
-### 5. Export Results
-
-* Download scan results as CSV files
-* Export reports for documentation
-
----
-
-### 6. Scan Statistics
-
-Display:
-
-* Total ports scanned
-* Number of open ports
-* Scan duration
-* Target information
-
----
-
-### 7. Scan History
-
-Store previous scans for review and comparison.
-
----
-
-### 8. Database Integration
-
-* SQLite support
-* Persistent storage of scan results
-
----
-
-### 9. Enhanced Dashboard UI
-
-* Professional cybersecurity-themed interface
-* Dark mode support
-* Improved data visualization
-
----
-
-### 10. Advanced Scanning Features
-
+* Multithreaded port scanning for significantly faster scans
 * Banner grabbing
-* Host discovery
-* Network range scanning
-* Service fingerprinting
+* Operating system fingerprinting
+* Host discovery (Ping Sweep)
+* CIDR/network range scanning
+* UDP port scanning
+* IPv6 support
+
 
 ---
 
-## 👨‍💻 Author
+## 📊 Dashboard
 
-Developed as a cybersecurity and networking learning project to understand socket programming, Flask development, and web-based security tools.
+* Progress bar during scanning
+* Live scanning progress
+* Dark/Light mode toggle
+* Interactive charts
+* Filter open ports by service
+* Search functionality
+
+---
+
+## 📁 Reporting
+
+* Export scan results to CSV
+* Export scan reports to PDF
+* Save previous scan history
+* Downloadable reports
+
+---
+
+## 💾 Database
+
+* SQLite integration
+* Persistent scan history
+* Recently scanned hosts
+* Favorite targets
+
+---
+
+## 🔐 Security
+
+* User authentication
+* Scan logging
+* Rate limiting
+* Scan authorization
+* Audit trail
+
+---
+
+# ⚠️ Disclaimer
+
+This project is intended **solely for educational purposes**.
+
+Only scan systems, devices, or networks that you own or have explicit permission to test. Unauthorized scanning may violate organizational policies or applicable laws.
+
+---
+
+# 👩‍💻 Author
+
+Developed as a cybersecurity learning project to strengthen practical knowledge of:
+
+* Python
+* Flask
+* Socket Programming
+* Networking
+* Web Development
+* Cybersecurity Fundamentals

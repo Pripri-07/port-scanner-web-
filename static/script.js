@@ -4,11 +4,20 @@ document.getElementById("scanBtn").addEventListener("click", async () => {
 
     try {
 
+        // Start timer
+        const startTime = performance.now();
+
         const target = document.getElementById("target").value;
         const range = document.getElementById("range").value;
 
         console.log("Target:", target);
         console.log("Range:", range);
+
+        const button = document.getElementById("scanBtn");
+
+        // Disable button while scanning
+        button.disabled = true;
+        button.innerHTML = "⏳ Scanning...";
 
         const response = await fetch("/scan", {
             method: "POST",
@@ -24,12 +33,35 @@ document.getElementById("scanBtn").addEventListener("click", async () => {
         console.log("Response status:", response.status);
 
         const data = await response.json();
-        console.log(data);
-        alert(`Found ${data.open_ports.length} open ports`);
+
+        // Stop timer
+        const endTime = performance.now();
+        const totalTime = ((endTime - startTime) / 1000).toFixed(2);
+
+        // Enable button again
+        button.disabled = false;
+        button.innerHTML = "Start Scan";
+
         console.log("Backend data:", data);
 
-        const resultsBody = document.getElementById("resultsBody");
+        // -----------------------------
+        // Update Statistics
+        // -----------------------------
 
+        const startPort = Number(range.split("-")[0]);
+        const endPort = Number(range.split("-")[1]);
+        const totalPorts = endPort - startPort + 1;
+
+        document.getElementById("statTarget").textContent = target;
+        document.getElementById("statPorts").textContent = totalPorts;
+        document.getElementById("statOpen").textContent = data.open_ports.length;
+        document.getElementById("statTime").textContent = totalTime + " sec";
+
+        // -----------------------------
+        // Display Results
+        // -----------------------------
+
+        const resultsBody = document.getElementById("resultsBody");
         resultsBody.innerHTML = "";
 
         if (data.success) {
@@ -38,36 +70,45 @@ document.getElementById("scanBtn").addEventListener("click", async () => {
 
                 resultsBody.innerHTML = `
                 <tr>
-                    <td colspan="2">No open ports found</td>
+                    <td colspan="3">No open ports found</td>
                 </tr>
                 `;
 
             } else {
+                data.open_ports.forEach(item => {
 
-                data.open_ports.forEach(port => {
+                resultsBody.innerHTML += `
+                <tr>
+                    <td>${item.port}</td>
+                    <td>${item.service.toUpperCase()}</td>
+                    <td class="open">🟢 Open</td>
+                </tr>
+                `;
+             });
 
-                    resultsBody.innerHTML += `
-                    <tr>
-                        <td>${port}</td>
-                        <td class="open">Open</td>
-                    </tr>
-                    `;
-                });
             }
 
         } else {
 
             resultsBody.innerHTML = `
             <tr>
-                <td colspan="2">Error: ${data.error}</td>
+                <td colspan="3">Error: ${data.error}</td>
             </tr>
             `;
+
         }
 
     } catch (error) {
 
         console.error("JavaScript Error:", error);
 
-        alert("Check browser console (F12)");
+        // Re-enable button if something goes wrong
+        const button = document.getElementById("scanBtn");
+        button.disabled = false;
+        button.innerHTML = "Start Scan";
+
+        alert("Something went wrong. Check the browser console (F12).");
+
     }
+
 });
