@@ -19,6 +19,63 @@ document.getElementById("scanBtn").addEventListener("click", async () => {
         button.disabled = true;
         button.innerHTML = "⏳ Scanning...";
 
+        const errorBox = document.getElementById("errorMessage");
+        errorBox.textContent = "";
+
+        document.getElementById("target").classList.remove("error");
+        document.getElementById("range").classList.remove("error");
+        if(target.trim() === ""){
+
+            errorBox.textContent = "Please enter a target IP or domain.";
+
+            document.getElementById("target").classList.add("error");
+
+            return;
+
+        }
+
+        if(range.trim() === ""){
+
+            errorBox.textContent = "Please enter a port range.";
+
+            document.getElementById("range").classList.add("error");
+
+            return;
+
+        }
+        const regex = /^\d+\-\d+$/;
+
+        if(!regex.test(range)){
+
+            errorBox.textContent = "Port range must be in the format 1-100.";
+
+            document.getElementById("range").classList.add("error");
+
+            return;
+
+        }
+        const progressBar = document.getElementById("progressBar");
+        const progressText = document.getElementById("progressText");
+
+        let progress = 0;
+
+        progressBar.style.width = "0%";
+        progressText.textContent = "Starting scan...";
+        const progressInterval = setInterval(() => {
+
+            if(progress < 90){
+
+                progress += 5;
+
+                progressBar.style.width = progress + "%";
+
+                progressText.textContent =
+                    "Scanning... " + progress + "%";
+
+            }
+
+        },200);
+
         const response = await fetch("/scan", {
             method: "POST",
             headers: {
@@ -33,7 +90,21 @@ document.getElementById("scanBtn").addEventListener("click", async () => {
         console.log("Response status:", response.status);
 
         const data = await response.json();
+        clearInterval(progressInterval);
 
+        progressBar.style.width = "100%";
+
+        progressText.textContent = "Scan Complete!";
+        setTimeout(()=>{
+
+            progressBar.style.width="0%";
+
+            progressText.textContent="Ready to scan";
+
+        },2000);
+        
+
+    
         // Stop timer
         const endTime = performance.now();
         const totalTime = ((endTime - startTime) / 1000).toFixed(2);
@@ -51,6 +122,26 @@ document.getElementById("scanBtn").addEventListener("click", async () => {
         const startPort = Number(range.split("-")[0]);
         const endPort = Number(range.split("-")[1]);
         const totalPorts = endPort - startPort + 1;
+
+        if(startPort < 1 || endPort > 65535){
+
+            errorBox.textContent = "Ports must be between 1 and 1024.";
+
+            document.getElementById("range").classList.add("error");
+
+            return;
+
+        }
+
+        if(startPort > endPort){
+
+            errorBox.textContent = "Starting port cannot be greater than ending port.";
+
+            document.getElementById("range").classList.add("error");
+
+            return;
+
+        }
 
         document.getElementById("statTarget").textContent = target;
         document.getElementById("statPorts").textContent = totalPorts;

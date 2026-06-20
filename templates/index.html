@@ -30,10 +30,18 @@
                 id="range"
                 placeholder="1-1024"
             >
+            <div id="errorMessage" class="error-message"></div>
 
             <button id="scanBtn">
                 Start Scan
             </button>
+            <div id="progressContainer" class="progress-container">
+            
+                <div id="progressBar" class="progress-bar"></div>
+
+            </div>
+
+            <p id="progressText">Ready to scan</p>
 
         </div>
 
@@ -79,7 +87,7 @@
 
                 <tbody id="resultsBody">
                     <tr>
-                        <td colspan="2">
+                        <td colspan="3">
                             No scan performed
                         </td>
                     </tr>

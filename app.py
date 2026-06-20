@@ -49,8 +49,18 @@ def scan():
     try:
 
         start_port, end_port = map(int, port_range.split("-"))
+        if start_port < 1 or end_port > 65535:
+            return jsonify({
+                "success": False,
+                "error": "Ports must be between 1 and 1024"
+            })
 
-        print("Ports parsed")
+        if start_port > end_port:
+            return jsonify({
+                "success": False,
+                "error": "Starting port cannot be greater than ending port."
+            })
+
 
         open_ports = scan_ports(
             target,
