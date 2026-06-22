@@ -1,58 +1,126 @@
 # 🔍 Port Scanner Web Application
 
-A modern **web-based Port Scanner** built with **Python, Flask, HTML, CSS, and JavaScript**. The application enables users to scan a target IP address or domain across a custom range of ports, displaying real-time scan statistics and results through an intuitive cybersecurity-themed dashboard.
+A modern **Web-Based Port Scanner** built using **Python, Flask, HTML, CSS, JavaScript, and SQLite**. The application scans a target IP address or domain over a custom port range and presents the results through an interactive cybersecurity-inspired dashboard.
+
+The project demonstrates networking fundamentals, socket programming, multithreading, web development, and basic network reconnaissance techniques.
 
 ---
 
-## 📖 Overview
+# 📖 Overview
 
-This project was developed to demonstrate the fundamentals of:
+This project was developed as a cybersecurity learning project to understand:
 
 - Socket Programming
 - TCP Port Scanning
-- Client-Server Communication
+- Multithreading
+- Service Detection
+- Client-Server Architecture
 - Flask Web Development
+- SQLite Database Integration
 - JavaScript Fetch API
-- Responsive UI Design
-
-The application allows users to perform customizable TCP port scans while providing scan statistics, loading indicators, progress visualization, and dynamic results.
+- Responsive Dashboard Design
 
 ---
 
-## ✨ Features
+# ✨ Features
 
-### 🔍 Port Scanning
+## 🔍 Port Scanning
+
 - Scan IP addresses or domain names
 - Custom port range selection
-- Socket-based TCP scanning
-- JSON API communication between frontend and backend
+- Fast multithreaded TCP scanning
+- Socket-based connection testing
 
-### 📊 Dashboard
+---
+
+## ⚡ Performance
+
+- Multithreaded scanning using `ThreadPoolExecutor`
+- Faster scans compared to sequential scanning
+- Configurable socket timeout
+
+---
+
+## 🌐 Service Detection
+
+Automatically detects the standard service associated with an open port.
+
+Example:
+
+| Port | Service |
+|------|---------|
+| 22 | SSH |
+| 80 | HTTP |
+| 443 | HTTPS |
+
+---
+
+## 📊 Statistics Dashboard
+
+Displays live scan statistics:
+
 - Target Host
 - Ports Scanned
 - Open Ports Found
 - Total Scan Duration
 
-### ⚡ User Experience
-- Loading animation while scanning
-- Progress bar during scan
-- Scan button disabled during execution
-- Dynamic scan results table
-- Responsive dashboard layout
-- Professional cybersecurity-inspired interface
+---
 
-### ✅ Validation
-- Empty input validation
-- Port range validation
-- Invalid format detection
-- Port limit validation (1–65535)
-- User-friendly error messages
+## 📁 Export Results
 
-### 🛡️ Error Handling
+Export the latest scan results as a CSV report.
+
+Example:
+
+```csv
+Port,Service,Status
+22,SSH,OPEN
+80,HTTP,OPEN
+```
+
+---
+
+## 🕒 Scan History
+
+Stores previous scans using **SQLite**.
+
+Each history entry includes:
+
+- Target
+- Port Range
+- Number of Open Ports
+- Scan Time
+
+History remains available even after restarting the application.
+
+---
+
+## ⚡ User Experience
+
+- Loading animation
+- Animated progress bar
+- Responsive dashboard
+- Dynamic results table
+- Export button
+- Automatic scan history updates
+
+---
+
+## ✅ Input Validation
+
+- Empty field validation
+- Port range format validation
+- Valid port number checks
+- Port range ordering validation
+
+---
+
+## 🛡 Error Handling
+
 - Invalid host detection
 - Backend exception handling
 - Frontend validation
-- Graceful error reporting
+- Friendly error messages
 
 ---
 
@@ -74,6 +142,10 @@ The application allows users to perform customizable TCP port scans while provid
 
 - Python Socket Library
 
+## Database
+
+- SQLite3
+
 ---
 
 # 📂 Project Structure
@@ -81,42 +153,51 @@ The application allows users to perform customizable TCP port scans while provid
 ```
 port-scanner-web/
 │
-├── app.py                  # Flask backend
+├── app.py
+├── scan_history.db
 │
 ├── templates/
-│   └── index.html          # Main webpage
+│   └── index.html
 │
 ├── static/
-│   ├── style.css           # UI styling
-│   └── script.js           # Frontend logic
+│   ├── style.css
+│   └── script.js
 │
-└── README.md
+├── README.md
+│
+└── requirements.txt
 ```
 
 ---
 
 # 🚀 Installation
 
-### Clone Repository
+## Clone Repository
 
 ```bash
 git clone <repository-url>
 cd port-scanner-web
 ```
 
-### Install Dependencies
+---
+
+## Install Dependencies
 
 ```bash
 pip install flask
 ```
 
-### Run Application
+---
+
+## Run Application
 
 ```bash
 python app.py
 ```
 
-### Open Browser
+---
+
+## Open Browser
 
 ```
 http://127.0.0.1:5000
@@ -127,30 +208,51 @@ http://127.0.0.1:5000
 # 💻 Usage
 
 1. Enter a target IP address or domain.
-2. Specify a port range (Example: `1-1000`)
+2. Specify a port range.
 3. Click **Start Scan**.
-4. View:
+4. Monitor scan progress.
+5. View:
    - Open ports
+   - Detected services
    - Scan statistics
-   - Progress bar
-   - Scan duration
+6. Export the results as CSV.
+7. Review previous scans in the history section.
 
 ---
 
-# ⚙️ How It Works
+# ⚙️ Application Workflow
 
-1. User enters the target host and port range.
-2. JavaScript validates the inputs.
-3. A POST request is sent to the Flask backend.
-4. Flask parses the request.
-5. Python sockets attempt TCP connections for each port.
-6. Open ports are collected.
-7. Results are returned as JSON.
-8. JavaScript updates:
-   - Statistics Dashboard
-   - Progress Bar
-   - Scan Results Table
-   - Loading State
+```
+User Input
+      │
+      ▼
+JavaScript Validation
+      │
+      ▼
+Flask Backend
+      │
+      ▼
+Multithreaded Port Scan
+      │
+      ▼
+Service Detection
+      │
+      ▼
+
+SQLite Storage
+      │
+      ▼
+JSON Response
+      │
+      ▼
+Dashboard Update
+      │
+      ├── Statistics
+      ├── Progress Bar
+      ├── Results Table
+      ├── Scan History
+      └── CSV Export
+```
 
 ---
 
@@ -158,127 +260,144 @@ http://127.0.0.1:5000
 
 - Socket Programming
 - TCP Networking
-- Flask Framework
-- REST-style API Communication
+- Multithreading
+- ThreadPoolExecutor
+- Flask
+- REST APIs
+- JSON Communication
+- SQLite Database
+- Client-Server Architecture
 - DOM Manipulation
 - Fetch API
-- JSON Data Exchange
-- Client-Server Architecture
-- Input Validation
 - Responsive Web Design
+- Service Detection
 
 ---
 
 # 📸 Current Features
 
-✔ Web Interface
-
-✔ TCP Port Scanner
-
-✔ Custom Port Range
-
-✔ Live Statistics Dashboard
-
-✔ Loading Animation
-
-✔ Progress Bar
-
-✔ Input Validation
-
-✔ Error Handling
-
-✔ Responsive Design
+- ✅ Responsive Web UI
+- ✅ TCP Port Scanner
+- ✅ Multithreaded Scanning
+- ✅ Service Detection
+- ✅ Scan Statistics Dashboard
+- ✅ Progress Bar
+- ✅ Loading Animation
+- ✅ Input Validation
+- ✅ Error Handling
+- ✅ Export Results (CSV)
+- ✅ SQLite Scan History
 
 ---
 
 # 🔮 Future Enhancements
 
-## 🚀 Performance
+## 🚀 Networking
 
-- [ ] Multithreaded port scanning
-- [ ] Adjustable scan timeout
-- [ ] Parallel scanning optimization
-
----
-
-## 🌐 Networking
-
-- [ ] Service Detection (HTTP, HTTPS, SSH, FTP, SMTP...)
-- [ ] Banner Grabbing
-- [ ] Host Discovery (Ping Sweep)
-- [ ] CIDR / Network Range Scanning
 - [ ] UDP Port Scanning
+- [ ] ICMP Ping Sweep
+- [ ] CIDR / Network Range Scanning
 - [ ] IPv6 Support
+- [ ] OS Fingerprinting
 
 ---
 
 ## 📊 Dashboard
 
-- [ ] Live progress updates from backend
 - [ ] Interactive charts
-- [ ] Dark / Light mode
-- [ ] Animated scan cards
-- [ ] Filter by service
-- [ ] Search results
+- [ ] Search scan history
+- [ ] Filter results
+- [ ] Sort by service or port
+- [ ] Scan summary cards
 
 ---
 
-## 📁 Reports
+## 📄 Reports
 
-- [ ] Export to CSV
-- [ ] Export to PDF
-- [ ] Download scan reports
-
----
-
-## 💾 Database
-
-- [ ] SQLite integration
-- [ ] Scan history
-- [ ] Favorite targets
-- [ ] Recently scanned hosts
+- [ ] PDF Export
+- [ ] HTML Report Generation
+- [ ] Scheduled Reports
 
 ---
 
 ## 🔐 Security
 
-- [ ] User authentication
-- [ ] Scan logging
-- [ ] Role-based access
-- [ ] Rate limiting
+- [ ] User Authentication
+- [ ] Login System
+- [ ] Scan Permissions
+- [ ] Rate Limiting
+
+---
+
+## ☁ Deployment
+
+- [ ] Docker Support
+- [ ] Render Deployment
+- [ ] Railway Deployment
+- [ ] Nginx + Gunicorn
 
 ---
 
 # ⚠ Disclaimer
 
-This project is intended **solely for educational purposes**.
+This project is intended **solely for educational and authorized security testing purposes**.
 
-Only scan systems, networks, or hosts that you own or have explicit authorization to test. Unauthorized scanning may violate organizational policies or applicable laws.
+Only scan systems, networks, or hosts that you own or have explicit permission to test. Unauthorized network scanning may violate organizational policies or applicable laws.
 
 ---
 
 # 👩‍💻 Author
 
-Developed as a hands-on cybersecurity project to strengthen practical knowledge of:
+Developed as a hands-on cybersecurity project to strengthen practical knowledge in:
 
 - Python
 - Flask
 - Socket Programming
 - Networking
-- Web Development
+- Multithreading
+- SQLite
 - Cybersecurity Fundamentals
+- Web Development
 
 ---
 
-# ⭐ Future Goal
+# 🎯 Project Progress
 
-The long-term goal of this project is to evolve it into a lightweight network reconnaissance tool featuring:
+Current Completion:
+
+**≈ 85%**
+
+Implemented:
+
+- ✔ Multithreaded TCP Port Scanner
+- ✔ Service Detection
+- ✔ SQLite Scan History
+- ✔ CSV Export
+- ✔ Progress Dashboard
+- ✔ Loading Animation
+- ✔ Input Validation
+- ✔ Responsive UI
+
+Upcoming Features:
+
+- UDP Scanning
+- Network Scanner (CIDR)
+- OS Fingerprinting
+- PDF Reports
+- Authentication
+- Deployment
+
+---
+
+# ⭐ Future Vision
+
+The long-term goal of this project is to evolve into a lightweight network reconnaissance platform featuring:
 
 - High-speed multithreaded scanning
-- Service identification
-- Banner grabbing
-- Exportable reports
+- Service detection
 - Persistent scan history
-- Professional cybersecurity dashboard
+- Professional reporting
+- Advanced network discovery
+- Modern cybersecurity dashboard
 
-This project serves as a practical learning platform for understanding networking concepts, secure software development, and web application architecture.
+This project serves as a practical platform for learning secure software development, networking, and cybersecurity concepts.

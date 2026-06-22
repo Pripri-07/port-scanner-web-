@@ -235,3 +235,84 @@ input.error{
     font-weight:bold;
 
 }
+.export-section{
+
+    margin-top:25px;
+
+    text-align:center;
+
+}
+
+#exportBtn{
+
+    padding:12px 24px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#22c55e;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+#exportBtn:hover{
+
+    transform:scale(1.05);
+
+}
+#exportBtn:disabled{
+
+    background:#6b7280;
+
+    cursor:not-allowed;
+
+    opacity:0.6;
+
+    transform:none;
+
+}
+.history{
+
+    margin-top:30px;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    background:#1f2937;
+
+}
+
+.history h2{
+
+    margin-bottom:15px;
+
+}
+
+.history-item{
+
+    background:#374151;
+
+    padding:15px;
+
+    margin-bottom:10px;
+
+    border-radius:8px;
+
+    transition:.3s;
+
+}
+
+.history-item:hover{
+
+    transform:translateX(5px);
+
+}

@@ -156,7 +156,7 @@ document.getElementById("scanBtn").addEventListener("click", async () => {
         resultsBody.innerHTML = "";
 
         if (data.success) {
-
+            document.getElementById("exportBtn").disabled = false;
             if (data.open_ports.length === 0) {
 
                 resultsBody.innerHTML = `
@@ -166,12 +166,13 @@ document.getElementById("scanBtn").addEventListener("click", async () => {
                 `;
 
             } else {
+                
                 data.open_ports.forEach(item => {
 
                 resultsBody.innerHTML += `
                 <tr>
                     <td>${item.port}</td>
-                    <td>${item.service.toUpperCase()}</td>
+                    <td>${item.service.charAt(0).toUpperCase() + item.service.slice(1)}</td>
                     <td class="open">🟢 Open</td>
                 </tr>
                 `;
@@ -180,7 +181,7 @@ document.getElementById("scanBtn").addEventListener("click", async () => {
             }
 
         } else {
-
+            document.getElementById("exportBtn").disabled = true;
             resultsBody.innerHTML = `
             <tr>
                 <td colspan="3">Error: ${data.error}</td>
@@ -190,8 +191,8 @@ document.getElementById("scanBtn").addEventListener("click", async () => {
         }
 
     } catch (error) {
-
-        console.error("JavaScript Error:", error);
+        document.getElementById("exportBtn").disabled = true;
+        console.error(error);
 
         // Re-enable button if something goes wrong
         const button = document.getElementById("scanBtn");
@@ -201,5 +202,43 @@ document.getElementById("scanBtn").addEventListener("click", async () => {
         alert("Something went wrong. Check the browser console (F12).");
 
     }
+    document.getElementById("exportBtn").addEventListener("click", () => {
+
+    window.location.href = "/export";
+
+    });
 
 });
+async function loadHistory(){
+
+    const response = await fetch("/history");
+
+    const history = await response.json();
+
+    const list =
+        document.getElementById("historyList");
+
+    list.innerHTML = "";
+
+    history.forEach(scan=>{
+
+        list.innerHTML += `
+
+        <div class="history-item">
+
+            <strong>${scan.target}</strong><br>
+
+            Range : ${scan.range}<br>
+
+            Open Ports : ${scan.open_ports}<br>
+
+            Time : ${scan.time}
+
+        </div>
+
+        `;
+
+    });
+
+}
+loadHistory();
