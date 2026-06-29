@@ -1,59 +1,100 @@
+// -----------------------------
+// Toast message 
+// -----------------------------
+function showToast(message, type = "success") {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.className = "toast " + type + " show";
+
+    setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 3000);
+
+}
+// -----------------------------
+// Start Scan
+// -----------------------------
+
 document.getElementById("scanBtn").addEventListener("click", async () => {
 
     console.log("Button clicked");
 
+    const button = document.getElementById("scanBtn");
+    const errorBox = document.getElementById("errorMessage");
+
+    errorBox.textContent = "";
+
+    document.getElementById("target").classList.remove("error");
+    document.getElementById("range").classList.remove("error");
+
+    const target = document.getElementById("target").value.trim();
+    const range = document.getElementById("range").value.trim();
+
+    // -----------------------------
+    // Input Validation
+    // -----------------------------
+
+    if (target === "") {
+
+        errorBox.textContent = "Please enter a target IP or domain.";
+        document.getElementById("target").classList.add("error");
+        return;
+
+    }
+
+    if (range === "") {
+
+        errorBox.textContent = "Please enter a port range.";
+        document.getElementById("range").classList.add("error");
+        return;
+
+    }
+
+    const regex = /^\d+\-\d+$/;
+
+    if (!regex.test(range)) {
+
+        errorBox.textContent = "Port range must be in the format 1-100.";
+        document.getElementById("range").classList.add("error");
+        return;
+
+    }
+
+    const startPort = Number(range.split("-")[0]);
+    const endPort = Number(range.split("-")[1]);
+
+    if (startPort < 1 || endPort > 1024) {
+
+        errorBox.textContent = "Ports must be between 1 and 1024.";
+        document.getElementById("range").classList.add("error");
+        return;
+
+    }
+
+    if (startPort > endPort) {
+
+        errorBox.textContent = "Starting port cannot be greater than ending port.";
+        document.getElementById("range").classList.add("error");
+        return;
+
+    }
+
     try {
 
-        // Start timer
         const startTime = performance.now();
 
-        const target = document.getElementById("target").value;
-        const range = document.getElementById("range").value;
-
-        console.log("Target:", target);
-        console.log("Range:", range);
-
-        const button = document.getElementById("scanBtn");
-
-        // Disable button while scanning
         button.disabled = true;
         button.innerHTML = "⏳ Scanning...";
 
-        const errorBox = document.getElementById("errorMessage");
-        errorBox.textContent = "";
+        // -----------------------------
+        // Progress Bar
+        // -----------------------------
 
-        document.getElementById("target").classList.remove("error");
-        document.getElementById("range").classList.remove("error");
-        if(target.trim() === ""){
-
-            errorBox.textContent = "Please enter a target IP or domain.";
-
-            document.getElementById("target").classList.add("error");
-
-            return;
-
-        }
-
-        if(range.trim() === ""){
-
-            errorBox.textContent = "Please enter a port range.";
-
-            document.getElementById("range").classList.add("error");
-
-            return;
-
-        }
-        const regex = /^\d+\-\d+$/;
-
-        if(!regex.test(range)){
-
-            errorBox.textContent = "Port range must be in the format 1-100.";
-
-            document.getElementById("range").classList.add("error");
-
-            return;
-
-        }
         const progressBar = document.getElementById("progressBar");
         const progressText = document.getElementById("progressText");
 
@@ -61,87 +102,68 @@ document.getElementById("scanBtn").addEventListener("click", async () => {
 
         progressBar.style.width = "0%";
         progressText.textContent = "Starting scan...";
+
         const progressInterval = setInterval(() => {
 
-            if(progress < 90){
+            if (progress < 90) {
 
                 progress += 5;
 
                 progressBar.style.width = progress + "%";
-
-                progressText.textContent =
-                    "Scanning... " + progress + "%";
+                progressText.textContent = "Scanning... " + progress + "%";
 
             }
 
-        },200);
+        }, 200);
+
+        // -----------------------------
+        // Send Request
+        // -----------------------------
 
         const response = await fetch("/scan", {
+
             method: "POST",
+
             headers: {
+
                 "Content-Type": "application/json"
+
             },
+
             body: JSON.stringify({
+
                 target: target,
                 range: range
+
             })
+
         });
 
-        console.log("Response status:", response.status);
-
         const data = await response.json();
+
         clearInterval(progressInterval);
 
         progressBar.style.width = "100%";
-
         progressText.textContent = "Scan Complete!";
-        setTimeout(()=>{
 
-            progressBar.style.width="0%";
+        setTimeout(() => {
 
-            progressText.textContent="Ready to scan";
+            progressBar.style.width = "0%";
+            progressText.textContent = "Ready to scan";
 
-        },2000);
-        
+        }, 2000);
 
-    
-        // Stop timer
-        const endTime = performance.now();
-        const totalTime = ((endTime - startTime) / 1000).toFixed(2);
-
-        // Enable button again
         button.disabled = false;
         button.innerHTML = "Start Scan";
 
-        console.log("Backend data:", data);
-
         // -----------------------------
-        // Update Statistics
+        // Statistics
         // -----------------------------
 
-        const startPort = Number(range.split("-")[0]);
-        const endPort = Number(range.split("-")[1]);
+        const endTime = performance.now();
+        const totalTime = ((endTime - startTime) / 1000).toFixed(2);
+
         const totalPorts = endPort - startPort + 1;
-
-        if(startPort < 1 || endPort > 65535){
-
-            errorBox.textContent = "Ports must be between 1 and 1024.";
-
-            document.getElementById("range").classList.add("error");
-
-            return;
-
-        }
-
-        if(startPort > endPort){
-
-            errorBox.textContent = "Starting port cannot be greater than ending port.";
-
-            document.getElementById("range").classList.add("error");
-
-            return;
-
-        }
 
         document.getElementById("statTarget").textContent = target;
         document.getElementById("statPorts").textContent = totalPorts;
@@ -149,96 +171,246 @@ document.getElementById("scanBtn").addEventListener("click", async () => {
         document.getElementById("statTime").textContent = totalTime + " sec";
 
         // -----------------------------
-        // Display Results
+        // Results Table
         // -----------------------------
 
         const resultsBody = document.getElementById("resultsBody");
+
         resultsBody.innerHTML = "";
 
         if (data.success) {
+
             document.getElementById("exportBtn").disabled = false;
+
             if (data.open_ports.length === 0) {
 
                 resultsBody.innerHTML = `
-                <tr>
-                    <td colspan="3">No open ports found</td>
-                </tr>
+                    <tr>
+                        <td colspan="4">No open ports found</td>
+                    </tr>
                 `;
 
             } else {
-                
+
                 data.open_ports.forEach(item => {
 
-                resultsBody.innerHTML += `
-                <tr>
-                    <td>${item.port}</td>
-                    <td>${item.service.charAt(0).toUpperCase() + item.service.slice(1)}</td>
-                    <td class="open">🟢 Open</td>
-                </tr>
-                `;
-             });
+                    resultsBody.innerHTML += `
+                        <tr>
+                            <td>${item.port}</td>
+                            <td>${item.service}</td>
+                            <td>${item.banner}</td>
+                            <td class="open">🟢 Open</td>
+                        </tr>
+                    `;
+
+                });
 
             }
 
+            loadHistory();
+
         } else {
+
             document.getElementById("exportBtn").disabled = true;
+
             resultsBody.innerHTML = `
-            <tr>
-                <td colspan="3">Error: ${data.error}</td>
-            </tr>
+                <tr>
+                    <td colspan="4">Error: ${data.error}</td>
+                </tr>
             `;
 
         }
 
     } catch (error) {
-        document.getElementById("exportBtn").disabled = true;
+
         console.error(error);
 
-        // Re-enable button if something goes wrong
-        const button = document.getElementById("scanBtn");
         button.disabled = false;
         button.innerHTML = "Start Scan";
 
-        alert("Something went wrong. Check the browser console (F12).");
+        document.getElementById("exportBtn").disabled = true;
+
+        showToast("Something went wrong.", "error");
 
     }
-    document.getElementById("exportBtn").addEventListener("click", () => {
+
+});
+
+// -----------------------------
+// Export CSV
+// -----------------------------
+
+document.getElementById("exportBtn").addEventListener("click", () => {
 
     window.location.href = "/export";
 
-    });
-
 });
-async function loadHistory(){
+
+// -----------------------------
+// Load Scan History
+// -----------------------------
+
+async function loadHistory() {
 
     const response = await fetch("/history");
 
     const history = await response.json();
 
-    const list =
-        document.getElementById("historyList");
+    const list = document.getElementById("historyList");
 
     list.innerHTML = "";
 
-    history.forEach(scan=>{
+    if (history.length === 0) {
+
+        list.innerHTML = "<p>No scan history available.</p>";
+        return;
+
+    }
+    history.forEach(scan => {
 
         list.innerHTML += `
 
         <div class="history-item">
 
-            <strong>${scan.target}</strong><br>
+            <input
+                type="checkbox"
+                class="history-checkbox"
+                value="${scan.id}"
+            >
 
-            Range : ${scan.range}<br>
+            <div class="history-info">
 
-            Open Ports : ${scan.open_ports}<br>
+                <strong>${scan.target}</strong><br>
 
-            Time : ${scan.time}
+                Range : ${scan.range}<br>
+
+                Open Ports : ${scan.open_ports}<br>
+
+                Time : ${scan.time}
+
+            </div>
 
         </div>
 
         `;
 
     });
+}
+// -----------------------------
+// Delete Scan History
+// -----------------------------
+document.getElementById("deleteSelectedBtn").addEventListener("click", async () => {
+
+    const selectedIds = [];
+
+    document.querySelectorAll(".history-checkbox:checked").forEach(box => {
+
+        selectedIds.push(Number(box.value));
+
+    });
+
+    if (selectedIds.length === 0) {
+
+        showToast("Please select at least one scan history");
+
+        return;
+
+    }
+
+    const confirmDelete = confirm(
+
+        `Delete ${selectedIds.length} selected scan(s)?`
+
+    );
+
+    if (!confirmDelete) {
+
+        return;
+
+    }
+
+    const response = await fetch("/delete_history", {
+
+        method: "POST",
+
+        headers: {
+
+            "Content-Type": "application/json"
+
+        },
+
+        body: JSON.stringify({
+
+            ids: selectedIds
+
+        })
+
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+
+        await loadHistory();
+
+       showToast("Scan History successfully deleted");
+
+    }
+
+});
+// -----------------------------
+// Clear Scan History
+// -----------------------------
+document.getElementById("clearHistoryBtn").addEventListener("click", async () => {
+
+    const confirmDelete = confirm("Are you sure you want to delete all scan history?");
+
+    if (!confirmDelete) return;
+
+    const response = await fetch("/clear_history", {
+
+        method: "POST"
+
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+
+        loadHistory();
+
+    }
+
+});
+
+
+// -----------------------------
+// Initial Page Load
+// -----------------------------
+loadHistory();
+
+// -----------------------------
+// Analytics 
+// -----------------------------
+
+async function loadAnalytics() {
+
+    const response = await fetch("/analytics");
+
+    const data = await response.json();
+
+    document.getElementById("totalScans").textContent =
+        data.total_scans;
+
+    document.getElementById("uniqueHosts").textContent =
+        data.unique_hosts;
+
+    document.getElementById("totalOpenPorts").textContent =
+        data.total_open_ports;
+
+    document.getElementById("averageOpenPorts").textContent =
+        data.average_open_ports;
 
 }
-loadHistory();
+
+loadAnalytics();

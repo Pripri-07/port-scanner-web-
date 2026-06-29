@@ -12,7 +12,29 @@
 
     <div class="container">
 
-        <h1>🔍 Port Scanner</h1>
+        <header class="app-header">
+
+            <div class="header-left">
+                <div class="logo">
+                    🛡️
+                </div>
+                <div>
+                    <h1>Port Scanner</h1>
+
+                    <p>Fast • Multi-threaded • Banner Grabbing</p>
+
+                </div>
+
+            </div>
+
+            <div class="version-badge">
+
+                v1.0
+
+            </div>
+
+        </header>
+    </div>
 
         <!-- Scan Input Section -->
         <div class="scan-box">
@@ -67,18 +89,7 @@
                 <h3>⏱ Time Taken</h3>
                 <p id="statTime">0 sec</p>
             </div>
-            <div class="history">
-
-                <h2>🕒 Scan History</h2>
-
-                <div id="historyList">
-
-                    <p>No scans yet.</p>
-
-                </div>
-
-            </div>
-
+            
         </div>
 
         <!-- Scan Results -->
@@ -92,13 +103,14 @@
                     <tr>
                         <th>Port</th>
                         <th>Service</th>
+                        <th>Banner</th>
                         <th>Status</th>
                     </tr>
                 </thead>
 
                 <tbody id="resultsBody">
                     <tr>
-                        <td colspan="3">
+                        <td colspan="4">
                             No scan performed
                         </td>
                     </tr>
@@ -114,9 +126,81 @@
             </div>
 
         </div>
+        <div class="history">
+
+            <div class="history-header">
+
+                <h2>🕒 Scan History</h2>
+
+               <button id="deleteSelectedBtn">
+                    🗑 Delete Selected
+                </button>
+
+                <button id="clearHistoryBtn">
+                    🧹 Clear All
+                </button>
+            </div>
+
+            <div id="historyList">
+
+                <p>No scan history available.</p>
+
+            </div>
+
+        </div>
+    </div>
+    <!--Analytics!-->
+    <div class="analytics">
+
+    <h2>📊 Analytics Dashboard</h2>
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+
+            <h3>Total Scans</h3>
+
+            <p id="totalScans">0</p>
+
+        </div>
+
+        <div class="analytics-card">
+
+            <h3>Unique Hosts</h3>
+
+            <p id="uniqueHosts">0</p>
+
+        </div>
+
+        <div class="analytics-card">
+
+            <h3>Total Open Ports</h3>
+
+            <p id="totalOpenPorts">0</p>
+
+        </div>
+
+        <div class="analytics-card">
+
+            <h3>Average Open Ports</h3>
+
+            <p id="averageOpenPorts">0</p>
+
+        <div class="chart-container">
+
+            <h3>📊 Open Services Distribution</h3>
+
+            <canvas id="servicesChart"></canvas>
+
+        </div>
+
+        </div>
 
     </div>
 
+</div>
+
+    <div id="toast" class="toast"></div>
     <script src="/static/script.js"></script>
 
 </body>
